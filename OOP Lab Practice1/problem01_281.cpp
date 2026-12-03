@@ -20,7 +20,7 @@ private :
     int studentId ;
     string studentName ;
     double cgpa ;
-sir give me 10 question and told me to upload in github ..i dont undertant how upload .like i have to create one folder then  ive to create file in that folder 
+
 public :
 
     void setId (int studentId){
