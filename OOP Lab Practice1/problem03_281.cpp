@@ -12,61 +12,59 @@ input and display the calculated areas.
 Concepts: Abstraction, Abstract Class, Pure Virtual Function, Inheritance */
 
 class Shape {
-protected:
+protected :
 
-    double dimension;
+    float dimension ;
 
-public:
-
-    virtual void calculateArea() = 0;
+     virtual float calculateArea () = 0;
 };
 
-class Square : public Shape{
+class Square : public Shape {
 public:
 
-    void calculateArea(){
+    Square (float x ){
 
-    cout << "Square Area: "<< dimension * dimension << endl;
+    dimension = x;
     }
 
-    void setDimension(double side){
+   float calculateArea () override {
 
-    dimension = side;
-    }
+   return dimension * dimension ;
+   }
+
 };
 
 class Circle : public Shape{
-public:
+public :
 
-    void calculateArea() {
+    Circle (float x){
 
-        cout << "Circle Area: "<< 3.1416 * dimension * dimension << endl;
-    }
+    dimension = x ;
+ }
 
-    void setDimension(double radius){
+    float calculateArea () override {
 
-    dimension = radius;
+    return 3.1416 * dimension * dimension ;
+        
     }
 };
 
-int main() {
+int main(){
 
-    double side, radius;
+float side,radius ;
 
-    cout << "Enter square side: ";
-    cin >> side;
+cout << "Enter Side  :";
+cin >> side ;
 
-    cout << "Enter circle radius: ";
-    cin >> radius;
+cout << "Enter Radius:";
+cin >> radius ;
 
-    Square s1;
-    Circle c1;
+Square s (side);
+Circle c (radius);
 
-    s1.setDimension(side);
-    c1.setDimension(radius);
+cout << "Square Area =" << s.calculateArea() << endl;
+cout << "Circle Area =" << c.calculateArea () << endl;
 
-    s1.calculateArea();
-    c1.calculateArea();
+return 0;
 
-    return 0;
 }
